@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="312" viewBox="0 0 1080 312" role="img" aria-labelledby="title desc">
+<title id="title">Siri Pocket V4</title>
+<desc id="desc">A voice waveform inside a conversation bubble. iPhone, Shadowrocket, GPT-6.2 Sol.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.45"><stop stop-color="#0a1428"/><stop offset="1" stop-color="#152e46"/></linearGradient>
+ <linearGradient id="ink"><stop stop-color="#73ffe1"/><stop offset="1" stop-color="#96baff"/></linearGradient>
+ <pattern id="dot" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#98def4" opacity=".18"/></pattern>
+</defs>
+<rect width="1080" height="312" rx="26" fill="url(#bg)"/>
+<rect x="596" y="8" width="469" height="297" fill="url(#dot)"/>
+<g fill="none" stroke="#7dcde1" stroke-opacity=".17"><circle cx="846" cy="156" r="139"/><circle cx="846" cy="156" r="116"/></g>
+<g font-family="Arial,Helvetica,sans-serif">
+ <path d="M60 66h34" stroke="#68f3d3" stroke-width="4" stroke-linecap="round"/>
+ <text x="111" y="72" fill="#79f8d9" font-size="17" font-weight="bold" letter-spacing="3">VOICE  /  iOS</text>
+ <text x="54" y="175" fill="#f3f8ff" font-size="95" font-weight="bold" letter-spacing="-4">Siri Pocket</text>
+ <rect x="543" y="115" width="79" height="49" rx="16" fill="#84f3da"/>
+ <text x="582" y="149" text-anchor="middle" font-size="29" font-weight="bold" fill="#102339">V4</text>
+ <text x="60" y="244" font-size="25" fill="#b9cfe5">iPhone   ·   Shadowrocket   ·   GPT-6.2 Sol</text>
+</g>
+<path d="M746 141a73 73 0 0 1 73-73h54a73 73 0 0 1 73 73v18a73 73 0 0 1-73 73h-52l-45 26 6-36a73 73 0 0 1-36-63Z" fill="#10253d" stroke="url(#ink)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M786 144v12m20-29v46m20-63v80m20-54v28m20-66v104m20-81v58m20-38v18" fill="none" stroke="url(#ink)" stroke-width="10" stroke-linecap="round"/>
+</svg>
