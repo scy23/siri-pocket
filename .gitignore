@@ -1,0 +1,18 @@
+# Never commit generated phone or OAuth data
+.local-id*
+.registration*
+*.module
+*.mobileconfig
+*.p12
+*.pfx
+*.key
+*.log
+*.har
+*.sqlite*
+*.db
+*.zip
+*.dpapi
+.env*
+__pycache__/
+*.py[cod]
+.DS_Store

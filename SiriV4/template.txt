@@ -1,0 +1,6 @@
+#!name=Pocket Four
+#!desc=On-device text only. Private.
+[Script]
+PocketFour.request = type=http-request,pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$,argument="pair=PAIRHEX",script-path=http://127.0.0.1:18794/four.js,requires-body=true,max-size=4194304,timeout=120,engine=webview
+[MITM]
+hostname = %APPEND% prod-yabuli.qianwen.com
