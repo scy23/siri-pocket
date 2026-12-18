@@ -6,7 +6,7 @@
 
 ## 1. 生成本机模块
 
-从[版本页](https://github.com/scy23/siri-pocket-v4/releases/tag/v4.0.0-beta.1)下载 **SiriPocket-V4-source.zip**。解压后把 SiriV4 整个文件夹放在「文件 → 我的 iPhone → a-Shell mini」。确认文件夹里能直接看到 start.py，再打开 a-Shell mini。
+从[版本页](https://github.com/scy23/siri-pocket/releases/tag/v4.1.0-beta.1)下载 **SiriPocket-v4.1.0-beta.1.zip**。解压后把 SiriV4 整个文件夹放在「文件 → 我的 iPhone → a-Shell mini」。确认文件夹里能直接看到 start.py，再打开 a-Shell mini。
 
 ```sh
 python3 ~/Documents/SiriV4/start.py
@@ -41,6 +41,15 @@ python3 ~/Documents/SiriV4/start.py
 2. 确认跳转到 `auth.openai.com`，按官方页面完成授权。回到 a-Shell mini，出现 `Callback received` 时按回车。
 3. 看到 `SIGNED IN` 后，保持终端在前台。**五分钟内**说「嘿 Siri，问千问，开始配对」。首次普通文字请求只用于绑定。若旧会话仍有效，请先说「问千问，退出四号」。
 4. 听到「四号已连接」后关闭 a-Shell mini，保持小火箭连接。问「问千问，二十九加十八，只说数字」。听到「四号回答。47」表示收到了完整的模型回复。
+
+<a id="upgrade"></a>
+
+## 从 V4.0 升级到 V4.1
+
+1. 说「问千问，退出四号」。先在手机本地单独备份旧的 `four.js`。从新版安装包中**只替换**原目录下的 `four.js`，保留 `Four.module`、`.local-id`、`.registration`。不要将运行过的目录上传到云盘。
+2. 在 a-Shell mini 运行 `python3 ~/Documents/SiriV4/retry4.py`。在小火箭当前配置的「脚本 URL」刷新，立即回终端等 `V4 GET SENT 200`，再确认绿勾。按 Ctrl+C 停止下载服务。
+3. 保持小火箭连接，说「问千问，检查更新」。应听到当前版本 v4.1.0-beta.1。该指令只在触发时查询 GitHub 最近 30 条发布记录，包含测试版，不会下载或执行新代码。问答需重新登录配对。
+4. 若要回退，用备份的旧脚本替换新版，重复第 2 步并重新登录。旧版没有检查更新指令。
 
 ## 遇到问题
 

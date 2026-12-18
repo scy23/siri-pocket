@@ -1,0 +1,35 @@
+name: 使用问题 / Bug report
+description: 安装、授权或问答失败 / Installation, sign-in or answers
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这是公开页面。只填错误类型，切勿粘贴链接、凭据、脚本、完整日志或截图。
+        Public issue. Never post credentials, callbacks, modules, raw logs or screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / Versions
+      description: Siri Pocket, iOS, Shadowrocket, a-Shell mini
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 出错步骤 / Step
+      options:
+        - 安装 / Install
+        - 授权 / Sign in
+        - 配对 / Pair
+        - 提问 / Ask
+        - 检查更新 / Check updates
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 操作、预期与实际结果 / Steps, expected and actual results
+      description: 请用无隐私内容的例子。Use a non-sensitive example.
+    validations:
+      required: true

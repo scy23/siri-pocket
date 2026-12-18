@@ -1,10 +1,12 @@
 ![Siri Pocket V4 · iPhone 语音问答](docs/cover.svg)
 
-# Siri Pocket V4
+# Siri Pocket V4.1 Beta 1
+
+简体中文 · [English](README.en.md) · [路线图](ROADMAP.md) · [从 V4.0 升级](docs/setup.md#upgrade)
 
 让 Siri 把「问千问」的普通文字问题交给 GPT-6.2 Sol。**配对完成后，可以关闭 a-Shell mini，锁屏提问。** 手机需要联网，无需电脑常开或自建服务器。
 
-**[下载](https://github.com/scy23/siri-pocket-v4/releases/download/v4.0.0-beta.1/SiriPocket-V4-source.zip)**　·　[安装与排错](docs/setup.md)　·　[隐私与授权](SECURITY.md)　·　[版本](CHANGELOG.md)
+**[下载](https://github.com/scy23/siri-pocket/releases/download/v4.1.0-beta.1/SiriPocket-v4.1.0-beta.1.zip)**　·　[安装与排错](docs/setup.md)　·　[隐私与授权](SECURITY.md)　·　[版本](CHANGELOG.md)
 
 > **测试版 · 每次会话最长 30 分钟。** 使用你本人 ChatGPT 账号的套餐额度或可用点数，不需要另填 API Key。到期后需重新授权。项目没有接管写作工具、图片或相机。
 
@@ -14,6 +16,7 @@
 | --- | --- |
 | 问千问，四号状态 | 四号已连接，剩余约……分钟。 |
 | 问千问，二十九加十八，只说数字 | 四号回答。47。 |
+| 问千问，检查更新 | 当前版本以及是否发现新版。仅查询 GitHub，不会自动安装。 |
 | 问千问，退出四号 | 四号本地会话已删除。 |
 
 Siri 卡片上可能仍显示「千问」。请听 **「四号回答」** 前缀，脚本只有收到模型的完整回答后才会加上它。没有前缀时，不能只凭答案判断来源。
@@ -38,7 +41,7 @@ python3 ~/Documents/SiriV4/start.py
 
 ## 真机验证
 
-在一部国行 iPhone 17 Pro Max（iOS 27.3、Shadowrocket 2.2.93）上，测试者确认关闭 a-Shell mini 后能听到「四号回答」，锁屏十分钟后再次提问也听到了该前缀。尚未验证所有系统版本、网络和长时间待机场景。
+V4.1 的版本查询已通过模拟测试，尚待真机验证。V4.0 在一部国行 iPhone 17 Pro Max（iOS 27.3、Shadowrocket 2.2.93）上，测试者确认关闭 a-Shell mini 后能听到「四号回答」，锁屏十分钟后再次提问也听到了该前缀。尚未验证所有系统版本、网络和长时间待机场景。
 
 ## 代码和许可
 

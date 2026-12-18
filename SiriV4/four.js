@@ -644,12 +644,43 @@ function stream4(raw){
  }
  throw Error('incomplete')
 }
+const installedVersion='v4.1.0-beta.1'
+function releaseParts(tag){
+ const m=/^v(0|[1-9]\d{0,4})\.(0|[1-9]\d{0,4})\.(0|[1-9]\d{0,4})(?:-(alpha|beta|rc)\.(\d{1,5}))?$/.exec(tag)
+ return m?[+m[1],+m[2],+m[3],m[4]?['alpha','beta','rc'].indexOf(m[4]):3,Number(m[5]||0)]:null
+}
+function newer(a,b){
+ for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]>b[i]
+ return false
+}
+async function checkUpdates(){
+ const failed='暂时无法检查更新。当前版本 '+installedVersion+'，请稍后重试。'
+ try{
+  const releases=await new Promise((ok,no)=>globalThis.$httpClient.get({
+   url:'https://api.github.com/repos/scy23/siri-pocket/releases?per_page=30',
+   headers:{Accept:'application/vnd.github+json','User-Agent':'Siri-Pocket-version-check'},
+   timeout:9,'auto-redirect':false
+  },(e,r,s)=>e||Number(r?.status??r?.statusCode)!==200?no(Error()):ok(s)))
+  const list=JSON.parse(releases)
+  if(!Array.isArray(list))return failed
+  let best=null,tag=''
+  for(const item of list){
+   if(!item||item.draft||typeof item.tag_name!=='string')continue
+   const parts=releaseParts(item.tag_name)
+   if(parts&&(!best||newer(parts,best))){best=parts;tag=item.tag_name}
+  }
+  if(!best)return failed
+  return newer(best,releaseParts(installedVersion))?'发现新版本 '+tag+'。当前版本 '+installedVersion+'。请到 GitHub 发布页查看更新说明。':'当前版本 '+installedVersion+'，没有发现更新。'
+ }catch{return failed}
+}
+
 async function ask(input){
  const a=String(globalThis.$argument||'').replace(/^pair=/,'')
  if(!/^[a-f0-9]{64}$/.test(a))return '四号配对参数缺失。'
  const key=bytes(a),store=globalThis.$persistentStore
  if(!store?.read||!store?.write)return '四号没有可用的本地存储。'
  const msg=input[input.length-1].content.replace(/[。！？，,.!?\s]/g,'')
+ if(/^(?:请|帮我)?(?:检查更新|检查版本更新|四号检查更新|4号检查更新)$/.test(msg))return checkUpdates()
  const clear=()=>{store.write('',slot);return !store.read(slot)}
  if(/退出四号|退出4号/.test(msg))return clear()?'四号本地会话已删除。':'四号删除未确认。'
  const raw=store.read(slot)

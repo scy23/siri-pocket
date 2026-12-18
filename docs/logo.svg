@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Siri Pocket">
+<defs><linearGradient id="glow"><stop stop-color="#73ffe1"/><stop offset="1" stop-color="#96baff"/></linearGradient></defs>
+<rect width="128" height="128" rx="29" fill="#10253d"/>
+<g fill="none" stroke="url(#glow)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M16 58Q16 20 53 20H75Q112 20 112 58V64Q112 99 75 99H53L30 112L34 94Q16 86 16 64Z"/>
+<path d="M34 57v6m10-14v22m10-30v38m10-26v14m10-35v56m10-42v28m10-18v8"/>
+</g></svg>
